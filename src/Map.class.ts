@@ -38,7 +38,7 @@ export abstract class MapFrame {
   }
 
   public destroy(): void {
-    this.$element.innerText = '';
+    this.$element.textContent = '';
   }
 
   public hide(): void {
