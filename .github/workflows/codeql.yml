@@ -1,0 +1,40 @@
+name: CodeQL
+
+on:
+  # Analizuj zmiany w PR-ach przed scaleniem ich do gałęzi wdrożeniowej.
+  # Push/merge do dev nie uruchamia tego workflow.
+  pull_request:
+    branches:
+      - dev
+
+  # Okresowy skan domyślnej gałęzi wykrywa nowe zagrożenia bez skanowania
+  # każdego wdrożenia. Repozytorium wskazuje obecnie dev jako domyślną gałąź.
+  schedule:
+    - cron: '30 6 * * 1'
+
+  # Umożliwia ręczne uruchomienie skanu z GitHub Actions.
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: read
+  security-events: write
+
+jobs:
+  analyze:
+    name: Analyze
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript
+          # JavaScript/TypeScript nie wymaga kompilacji do analizy CodeQL.
+          build-mode: none
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v4
