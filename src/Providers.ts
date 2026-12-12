@@ -4,7 +4,6 @@ import { DEFAULT_CENTER, DEFAULT_LAYER, DEFAULT_ZOOM, KEY_IMPORT_URL, MAX_ZOOM, 
 import { osmLayers } from './layers.ts';
 import { MapObserver, MapPublisherObserver } from './Map.class.ts';
 
-// @ts-expect-error
 import { LinearMeasurement } from './plugins/linearmeasurement/LinearMeasurement.js';
 import { type LayerName, type MapConfig, type MapOptions, type Message, MessageState } from './types.ts';
 import { getUrlParams, parseGoogleMapsUrl, setUrlParams } from './url.ts';
@@ -69,7 +68,6 @@ export class OsmFrame extends MapPublisherObserver {
       maxZoom: this.config.maxZoom,
     });
     const provider = new OpenStreetMapProvider();
-    // @ts-expect-error
     const search: L.Control = new GeoSearchControl({ provider: provider }) as L.Control;
     const measurement: L.Control = new LinearMeasurement(measureOptions) as L.Control;
 
