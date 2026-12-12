@@ -18,8 +18,8 @@
     "vite": "^8.4.2"
   },
   "dependencies": {
-    "@biomejs/biome": "^2.6.10",
+    "@biomejs/biome": "^2.6.11",
     "leaflet": "^1.9.4",
-    "leaflet-geosearch": "^4.4.0"
+    "leaflet-geosearch": "^5.4.0"
   }
 }
