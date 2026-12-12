@@ -1,27 +1,32 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
-
 version: 2
 updates:
-  - package-ecosystem: "npm" # See documentation for possible values
-    directory: "/" # Location of package manifests
+  - package-ecosystem: npm
+    directory: /
     schedule:
-      interval: "weekly"
+      # Batch routine dependency updates into a monthly cadence.
+      interval: monthly
     groups:
-      minor-and-patch:
+      npm-minor-and-patch:
+        # Keep security updates out of version-update groups so they remain fast.
+        applies-to: version-updates
         update-types:
-          - "minor"
-          - "patch"      
+          - minor
+          - patch
     labels:
-      - "dependencies"
-      - "dependabot"
-      - "npm"
-  - package-ecosystem: "github-actions"
-    directory: "/"
+      - dependencies
+      - dependabot
+      - npm
+
+  - package-ecosystem: github-actions
+    directory: /
     schedule:
-      interval: "weekly"
+      interval: monthly
+    groups:
+      actions-minor-and-patch:
+        applies-to: version-updates
+        update-types:
+          - minor
+          - patch
     labels:
-      - "dependencies"
-      - "github-actions"      
+      - dependencies
+      - github-actions
