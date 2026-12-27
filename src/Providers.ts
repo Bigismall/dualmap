@@ -68,7 +68,12 @@ export class OsmFrame extends MapPublisherObserver {
       maxZoom: this.config.maxZoom,
     });
     const provider = new OpenStreetMapProvider();
-    const search: L.Control = new GeoSearchControl({ provider: provider }) as L.Control;
+    const search: L.Control = new GeoSearchControl({
+      provider: provider,
+      autoComplete: false,
+      showResultListOnSubmit: true,
+      notFoundMessage: 'No results found.',
+    }) as L.Control;
     const measurement: L.Control = new LinearMeasurement(measureOptions) as L.Control;
 
     this.instance.addControl(search);
