@@ -15,7 +15,7 @@
     <meta property="og:url" content="https://dualmaps.eu" />
     <meta property="og:type" content="website" />
     <meta property="twitter:domain" content="dualmaps.eu">
-    <meta property="twitter:url" content="https://dualmaps.eu/">
+    <meta property="twitter:url" content="https://dualmaps.eu">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Dual Maps - Compare Map Views Side by Side" />
     <meta name="twitter:image" content="https://dualmaps.eu/dualmaps-cover.webp" />
@@ -23,26 +23,44 @@
         railroads, Bing maps, topography, LIDAR and air traffic maps." />
     <meta name="theme-color" content="#333c4e" />
     <meta name="author" content="Bigismall" />
-    <link rel="canonical" href="https://dualmaps.eu/" />
+    <link rel="canonical" href="https://dualmaps.eu" />
     <title>Dual Maps – Compare Map Views Side by Side | dualmaps.eu</title>
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
-            "@type": "WebApplication",
-            "name": "Dual Maps",
-            "url": "https://dualmaps.eu",
-            "description": "Compare and blend different map layers side by side. Overlay synchronized satellite views, 3D buildings, railroads, Bing maps, topography, LIDAR and air traffic maps.",
-            "applicationCategory": "UtilitiesApplication",
-            "operatingSystem": "All",
-            "author": {
-                "@type": "Person",
-                "name": "Bigismall"
-            },
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "USD"
-            }
+            "@graph": [
+                {
+                    "@type": "WebSite",
+                    "@id": "https://dualmaps.eu/#website",
+                    "name": "Dual Maps",
+                    "alternateName": "Dualmaps",
+                    "url": "https://dualmaps.eu"
+                },
+                {
+                    "@type": "WebApplication",
+                    "@id": "https://dualmaps.eu/#webapp",
+                    "name": "Dual Maps",
+                    "url": "https://dualmaps.eu",
+                    "description": "Compare and blend different map layers side by side. Overlay synchronized satellite views, 3D buildings, railroads, Bing maps, topography, LIDAR and air traffic maps.",
+                    "applicationCategory": "UtilitiesApplication",
+                    "offers": {
+                        "@type": "Offer",
+                        "price": 0
+                    }
+                },
+                {
+                    "@type": "WebPage",
+                    "@id": "https://dualmaps.eu/#webpage",
+                    "url": "https://dualmaps.eu",
+                    "name": "Dual Maps – Compare Map Views Side by Side",
+                    "isPartOf": {
+                        "@id": "https://dualmaps.eu/#website"
+                    },
+                    "mainEntity": {
+                        "@id": "https://dualmaps.eu/#webapp"
+                    }
+                }
+            ]
         }
     </script>
 
@@ -124,7 +142,7 @@
                 <option value="Cyclo">Cyclo</option>
                 <option value="Satellite">Satellite</option>
                 <option value="Rail">Rail</option>
-                <option value="Lidar">Lidar</option>
+                <option value="Lidar">Lidar (PL only)</option>
             </select>
         </nav>
         <nav class="choice js-proportion" aria-label="Map proportion">
@@ -134,7 +152,7 @@
                 <option value="w33">33 / 67</option>
                 <option value="w50">50 / 50</option>
                 <option value="w66">66 / 34</option>
-                <option value="w100">Full</option>
+                <option value="w100">Overlay 2 maps</option>
             </select>
         </nav>
         <nav class="choice js-map-type" aria-label="Right map type selection">
@@ -195,7 +213,7 @@
                 <li>Cycling Map</li>
                 <li>Satellite View</li>
                 <li>Railway Map</li>
-                <li>Lidar Map</li>
+                <li>Lidar Map (PL only)</li>
             </ul>
             <h2>Available Comparison Views</h2>
             <ul>
